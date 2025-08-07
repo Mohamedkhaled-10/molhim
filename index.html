@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملهم - صندوق الوصايا</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-feather"></i>
+        <span>ملهم</span>
+      </div>
+      <button id="writeBtn" class="primary-btn">
+        <i class="fa-solid fa-pen"></i> اكتب وصيتك
+      </button>
+    </header>
+
+    <main>
+      <section id="wasiatContainer" class="wasiat-container"></section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeBtn" class="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2><i class="fa-solid fa-pen-nib"></i> كتابة وصية جديدة</h2>
+      <textarea id="wasiatInput" placeholder="اكتب وصيتك هنا..."></textarea>
+      <button id="submitBtn" class="primary-btn">
+        <i class="fa-solid fa-paper-plane"></i> إرسال
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <!-- Toastify -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+  <!-- App Script -->
+  <script src="script.js"></script>
+</body>
+</html>

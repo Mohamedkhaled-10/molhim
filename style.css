@@ -1,0 +1,91 @@
+/* Theme Variables */
+:root {
+  --font-primary: 'Cairo', sans-serif;
+  --color-bg: #f0f2f5;
+  --color-container-bg: #ffffff;
+  --color-text: #333333;
+  --color-primary: #7f5af0;
+  --color-primary-hover: #6845d2;
+  --color-success: #4caf50;
+  --color-error: #e74c3c;
+  --color-overlay: rgba(0, 0, 0, 0.4);
+  --color-header-gradient-start: #7f5af0;
+  --color-header-gradient-end: #643ad6;
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+/* Global Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--font-primary); background-color: var(--color-bg); color: var(--color-text); height: 100%; line-height: 1.6; overflow-x: hidden; }
+
+/* Container */
+.container { max-width: 800px; margin: 2rem auto; background-color: var(--color-container-bg); padding: 2rem; border-radius: var(--radius); box-shadow: 0 10px 25px rgba(0,0,0,0.05); animation: fadeIn 0.5s ease; }
+
+/* Header */
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; background: linear-gradient(135deg, var(--color-header-gradient-start), var(--color-header-gradient-end)); padding: 1rem 1.5rem; border-radius: var(--radius); box-shadow: 0 6px 18px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10; }
+.header .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.6rem; color: #fff; animation: slideInLeft 0.5s ease; }
+.header .logo i { font-size: 1.5rem; }
+
+/* Buttons */
+button { font-family: inherit; }
+.primary-btn { background-color: var(--color-primary); color: #fff; padding: 0.75rem 1.5rem; border: none; border-radius: var(--radius); cursor: pointer; font-size: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; transition: background var(--transition), transform var(--transition); }
+.primary-btn:hover { background-color: var(--color-primary-hover); transform: translateY(-3px) scale(1.02); }
+
+/* Badges */
+.badge { display: inline-block; background-color: var(--color-primary); color: #fff; border-radius: 8px; padding: 2px 6px; font-size: 0.75em; vertical-align: middle; margin-left: 4px; }
+
+/* Wasiat Cards */
+.wasiat-container { display: flex; flex-direction: column; gap: 1.5rem; }
+.wasiat-card { background-color: var(--color-container-bg); padding: 1.75rem; border-radius: var(--radius); box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform var(--transition), box-shadow var(--transition); position: relative; }
+.wasiat-card:hover { transform: translateY(-5px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.wasiat-text { margin-bottom: 1rem; font-size: 1.1rem; }
+.card-separator { height: 1px; background-color: #eee; margin: 1rem 0; }
+.card-footer { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; }
+.like-btn, .share-btn, .comment-toggle-btn { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--color-text); position: relative; }
+.like-btn:hover, .share-btn:hover, .comment-toggle-btn:hover { color: var(--color-primary); transform: scale(1.3); }
+.like-btn.liked { color: var(--color-error); }
+/* count badges on icons */
+.like-btn .count, .comment-toggle-btn .count { position: absolute; top: -6px; right: -10px; }
+
+/* Delete Button */
+.delete-btn { background: none; border: none; color: var(--color-error); cursor: pointer; font-size: 1rem; position: absolute; top: 12px; left: 12px; opacity: 0.7; transition: opacity var(--transition); }
+.delete-btn:hover { opacity: 1; }
+
+/* Comments Section */
+.comments-section { margin-top: 1rem; border-top: 1px solid #ddd; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.comments-section.hidden { display: none; }
+.comments-list { max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; }
+.comment-item { background: #f9f9f9; padding: 0.75rem; border-radius: var(--radius); font-size: 0.95rem; position: relative; }
+.comment-item .delete-btn { top: 8px; left: 8px; font-size: 1.2rem; }
+.add-comment { display: flex; gap: 0.5rem; }
+.comment-input { flex: 1; padding: 0.5rem 1rem; border: 1px solid #ccc; border-radius: var(--radius); outline: none; transition: border var(--transition); }
+.comment-input:focus { border-color: var(--color-primary); }
+.comment-submit { background-color: var(--color-primary); color: #fff; border: none; padding: 0.5rem 0.75rem; border-radius: var(--radius); cursor: pointer; transition: background var(--transition), transform var(--transition); }
+.comment-submit:hover { background-color: var(--color-primary-hover); transform: translateY(-2px); }
+
+/* Modal Overlay */
+.modal { position: fixed; inset: 0; background: var(--color-overlay); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+.modal.show { opacity: 1; pointer-events: all; }
+
+/* Modal Box */
+.modal-content { background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); border-radius: calc(var(--radius)*1.5); padding: 2rem; width: 90%; max-width: 500px; position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-30px); transition: transform var(--transition); }
+.modal.show .modal-content { transform: translateY(0); }
+
+/* Close Button */
+.close-btn { position: absolute; top: 1rem; left: 1rem; background: none; border: none; font-size: 1.4rem; color: var(--color-text); cursor: pointer; transition: color var(--transition), transform var(--transition); }
+.close-btn:hover { color: var(--color-error); transform: rotate(90deg); }
+
+/* Modal Title */
+.modal-content h2 { margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--color-text); display: flex; align-items: center; gap: 0.5rem; position: relative; }
+.modal-content h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 50px; height: 3px; background: var(--color-primary); border-radius: var(--radius); }
+
+/* Textarea */
+#wasiatInput { width: 100%; min-height: 150px; padding: 1rem; font-size: 1rem; border: 1px solid #ccc; border-radius: var(--radius); resize: vertical; outline: none; background-color: #fafafa; transition: border var(--transition), box-shadow var(--transition); }
+#wasiatInput:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(127,90,240,0.2); }
+
+/* Responsive */
+@media (max-width:600px){ .container{padding:1rem;margin:1rem;} .modal-content{padding:1.5rem;} }
+
+/* Keyframes */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
